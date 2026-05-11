@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover"/>
+<title>Ultimate Malaga Guide 🌞</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap');
+:root{--gold:#D4A853;--coral:#FF6B6B;--pink:#FF3CAC;--purple:#784BA0;--green:#4ade80;--deep:#0D0D1A;--card:#16162A;--border:rgba(212,168,83,.2);--text:#E8E8F0;--muted:#888899}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden;-webkit-overflow-scrolling:touch}
+body{background:var(--deep);color:var(--text);font-family:'Inter',sans-serif;line-height:1.7}
+a{color:var(--gold);text-decoration:none}a:hover{text-decoration:underline}
+.hero{position:relative;height:100vh;min-height:580px;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.hero-img{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600&auto=format&fit=crop') center/cover;filter:brightness(.3)}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,var(--deep) 100%)}
+.hero-content{position:relative;z-index:2;padding:2rem;max-width:800px}
+.hero-eyebrow{font-size:.85rem;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:1rem}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(3rem,8vw,6rem);font-weight:900;line-height:1.05;margin-bottom:.8rem;background:linear-gradient(135deg,#fff 0%,var(--gold) 55%,var(--coral) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:1.05rem;color:rgba(255,255,255,.72);max-width:480px;margin:0 auto 1.8rem}
+.hero-tags{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+.tag{padding:.35rem .9rem;border-radius:50px;border:1px solid var(--gold);color:var(--gold);font-size:.75rem;letter-spacing:1px;text-transform:uppercase}
+nav{position:sticky;top:0;z-index:100;background:rgba(13,13,26,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:.6rem 1rem}
+.nav-inner{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:.6rem}
+.nav-logo{font-family:'Playfair Display',serif;font-weight:700;color:var(--gold);font-size:.95rem;white-space:nowrap;flex-shrink:0}
+.nav-links{display:flex;gap:.7rem;align-items:center;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;padding-bottom:2px}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{color:var(--muted);font-size:.76rem;text-transform:uppercase;letter-spacing:1px;transition:color .2s}
+.nav-links a:hover{color:var(--text);text-decoration:none}
+.translate-btn{background:linear-gradient(135deg,#1a4a8a,#2060b0);color:#fff;border:none;padding:.4rem 1rem;border-radius:50px;font-size:.78rem;font-weight:600;cursor:pointer;white-space:nowrap}
+.translate-btn:hover{opacity:.85}
+#g_translate_el{display:none}
+.translate-tip{display:none;position:fixed;top:65px;right:1rem;background:var(--card);border:1px solid var(--gold);border-radius:14px;padding:1.1rem 1.3rem;max-width:270px;z-index:200;font-size:.83rem;line-height:1.5;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.translate-tip strong{color:var(--gold);display:block;margin-bottom:.4rem}
+.translate-tip .close-tip{margin-top:.6rem;background:none;border:1px solid var(--muted);color:var(--muted);padding:.2rem .6rem;border-radius:50px;cursor:pointer;font-size:.75rem}
+.container{max-width:1100px;margin:0 auto;padding:0 1.5rem}
+section{padding:4.5rem 0}
+.divider{border:none;border-top:1px solid var(--border)}
+.section-label{font-size:.72rem;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;margin-bottom:.8rem}
+.section-intro{color:var(--muted);max-width:650px;margin-bottom:2.5rem;font-size:.97rem}
+.alert{border-radius:12px;padding:1.1rem 1.4rem;margin-bottom:1.1rem;display:flex;gap:.9rem;align-items:flex-start;font-size:.9rem}
+.alert-gold{background:rgba(212,168,83,.08);border:1px solid var(--gold)}
+.alert-pink{background:rgba(255,60,172,.06);border:1px solid rgba(255,60,172,.4)}
+.alert-green{background:rgba(74,222,128,.06);border:1px solid rgba(74,222,128,.4)}
+.alert-red{background:rgba(255,107,107,.08);border:1px solid rgba(255,107,107,.4)}
+.alert-subtle{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1)}
+.alert-icon{font-size:1.3rem;flex-shrink:0;line-height:1.5}
+.alert strong{display:block;margin-bottom:.15rem}
+.alert-gold strong{color:var(--gold)}
+.alert-pink strong{color:var(--pink)}
+.alert-green strong{color:var(--green)}
+.alert-red strong{color:var(--coral)}
+.badge{display:inline-block;padding:.2rem .65rem;border-radius:50px;font-size:.68rem;font-weight:600;letter-spacing:1px;text-transform:uppercase}
+.b-gold{background:rgba(212,168,83,.15);color:var(--gold);border:1px solid rgba(212,168,83,.3)}
+.b-pink{background:rgba(255,60,172,.15);color:var(--pink);border:1px solid rgba(255,60,172,.3)}
+.b-coral{background:rgba(255,107,107,.15);color:var(--coral);border:1px solid rgba(255,107,107,.3)}
+.b-green{background:rgba(74,222,128,.15);color:var(--green);border:1px solid rgba(74,222,128,.3)}
+.price{display:inline-flex;gap:.35rem;background:rgba(212,168,83,.1);border:1px solid rgba(212,168,83,.22);border-radius:5px;padding:.15rem .55rem;font-size:.8rem}
+.price .e{color:var(--gold);font-weight:700}
+.price .n{color:var(--muted)}
+.overview-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.9rem;margin-bottom:2rem}
+.ov-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.3rem;text-align:center}
+.ov-card .big{font-size:1.9rem;margin-bottom:.25rem}
+.ov-card .lbl{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:2px}
+.addr-box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.4rem 1.8rem;margin-bottom:1.5rem;display:grid;grid-template-columns:auto 1fr;gap:1.3rem;align-items:center}
+.addr-box .ai{font-size:2.2rem}
+.addr-box h4{color:var(--gold);font-size:1rem;font-weight:700;margin-bottom:.3rem}
+.addr-box p{font-size:.88rem;color:rgba(255,255,255,.72)}
+.walk-pills{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem}
+.wp{background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.3);border-radius:50px;padding:.18rem .7rem;font-size:.74rem;color:var(--green)}
+.days-grid{display:flex;flex-direction:column;gap:1.6rem}
+.day-card{background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden}
+.day-card.mb{border-color:rgba(255,60,172,.35)}
+.day-card.last{border-color:rgba(255,107,107,.35)}
+.day-header{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:1.3rem;padding:1.3rem 1.8rem;background:rgba(255,255,255,.03);border-bottom:1px solid var(--border)}
+.day-card.mb .day-header{background:linear-gradient(135deg,rgba(42,10,42,.55),rgba(26,10,48,.55))}
+.day-card.last .day-header{background:linear-gradient(135deg,rgba(42,15,10,.55),rgba(30,20,10,.55))}
+.dn{font-family:'Playfair Display',serif;font-size:2.6rem;font-weight:900;color:var(--gold);line-height:1;min-width:52px;text-align:center}
+.di .dd{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:2px}
+.di .dt{font-family:'Playfair Display',serif;font-size:1.38rem;font-weight:700;margin:.12rem 0}
+.di .dv{font-size:.83rem;color:var(--coral)}
+.day-body{padding:1.4rem 1.4rem}
+.day-sections{display:grid;grid-template-columns:1fr 1fr;gap:1.8rem}
+@media(max-width:600px){
+  .day-sections{grid-template-columns:1fr}
+  .day-header{padding:1rem 1.2rem;gap:.9rem}
+  .day-body{padding:1rem 1.2rem}
+  .dn{font-size:2rem;min-width:40px}
+  .di .dt{font-size:1.1rem}
+  .container{padding:0 1rem}
+  section{padding:3rem 0}
+  .addr-box{padding:1rem 1.2rem}
+  .venues-grid{grid-template-columns:1fr}
+  .overview-grid{grid-template-columns:repeat(3,1fr)}
+}
+.ds h4{font-size:.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:.85rem;padding-bottom:.45rem;border-bottom:1px solid var(--border)}
+.ds.night h4{color:var(--pink);border-color:rgba(255,60,172,.3)}
+.act{list-style:none;display:flex;flex-direction:column;gap:.55rem}
+.act li{display:flex;align-items:flex-start;gap:.55rem;font-size:.9rem}
+.act li .ic{flex-shrink:0;font-size:.95rem;margin-top:.05rem}
+.act li .tm{color:var(--gold);font-size:.76rem;font-weight:700;min-width:40px;flex-shrink:0}
+.tip{background:rgba(255,255,255,.04);border-radius:9px;padding:.75rem .95rem;font-size:.82rem;color:var(--muted);margin-top:.9rem;line-height:1.55}
+.tip strong{color:var(--text)}
+.venues-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.4rem}
+.vc{background:var(--card);border:1px solid var(--border);border-radius:18px;overflow:hidden}
+.vc-img{height:180px;background-size:cover;background-position:center;position:relative}
+.vc-img::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(13,13,26,.95) 100%)}
+.vc-badge{position:absolute;top:.85rem;right:.85rem;z-index:2}
+.vc-body{padding:1.3rem}
+.vc-name{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;margin-bottom:.2rem}
+.vc-loc{font-size:.75rem;color:var(--muted);margin-bottom:.3rem}
+.ct{display:inline-block;padding:.18rem .6rem;border-radius:50px;font-size:.7rem;font-weight:600;margin-bottom:.7rem}
+.ct-young{background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.3);color:var(--green)}
+.ct-mixed{background:rgba(212,168,83,.1);border:1px solid rgba(212,168,83,.3);color:var(--gold)}
+.ct-older{background:rgba(255,107,107,.1);border:1px solid rgba(255,107,107,.3);color:var(--coral)}
+.vc-desc{font-size:.86rem;color:rgba(255,255,255,.7);margin-bottom:1rem;line-height:1.52}
+.vmr{display:flex;gap:.5rem;font-size:.82rem;margin-bottom:.38rem;align-items:flex-start}
+.vmr strong{color:var(--gold)}
+.vc-cta{display:inline-block;padding:.5rem 1.2rem;border-radius:50px;background:linear-gradient(135deg,var(--purple),var(--pink));color:#fff;font-size:.8rem;font-weight:600;text-decoration:none;transition:opacity .2s;margin-top:.3rem}
+.vc-cta:hover{opacity:.82;text-decoration:none}
+.starlite-img{height:260px;background:url('https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=1400&auto=format&fit=crop') center/cover;border-radius:18px;position:relative;overflow:hidden;margin-bottom:1.8rem}
+.starlite-img::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,13,26,.2) 0%,rgba(13,13,26,.92) 100%)}
+.starlite-text{position:absolute;bottom:1.6rem;left:1.8rem;right:1.8rem;z-index:2}
+.starlite-text h3{font-family:'Playfair Display',serif;font-size:1.9rem;margin-bottom:.2rem}
+.lineup-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:.9rem;margin:1.3rem 0}
+.lc{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:11px;padding:.9rem 1.1rem}
+.lc.hl{border-color:var(--pink);background:rgba(255,60,172,.07)}
+.lc .dt{font-size:.7rem;color:var(--gold);letter-spacing:1px;text-transform:uppercase}
+.lc .ar{font-size:.97rem;font-weight:600;margin-top:.15rem}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px;border:1px solid var(--border);margin:1.3rem 0}
+.table-scroll-hint{font-size:.72rem;color:var(--muted);text-align:right;margin-bottom:.3rem;letter-spacing:.5px}
+.transport-table{width:100%;border-collapse:collapse;font-size:.85rem;min-width:560px}
+.transport-table th{background:rgba(212,168,83,.12);color:var(--gold);font-size:.72rem;text-transform:uppercase;letter-spacing:1px;padding:.8rem 1rem;text-align:left;white-space:nowrap}
+.transport-table td{padding:.8rem 1rem;border-bottom:1px solid var(--border)}
+.transport-table tr:last-child td{border-bottom:none;font-weight:700;color:var(--gold);background:rgba(212,168,83,.07)}
+.transport-table .nk{color:var(--muted);font-size:.76rem;display:block}
+.transport-table .nt{font-size:.73rem;color:var(--muted);display:block;margin-top:.12rem}
+.crowd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.1rem}
+.crd{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.3rem}
+.crd.good{border-color:rgba(74,222,128,.3)}.crd.good h4{color:var(--green)}
+.crd.bad{border-color:rgba(255,107,107,.3)}.crd.bad h4{color:var(--coral)}
+.crd h4{font-weight:700;margin-bottom:.75rem;font-size:.97rem}
+.crd ul{list-style:none;display:flex;flex-direction:column;gap:.45rem}
+.crd ul li{font-size:.86rem;padding-left:1.3rem;position:relative;color:rgba(255,255,255,.72)}
+.crd ul li::before{content:'›';position:absolute;left:0;color:var(--gold);font-weight:700}
+.crd.bad ul li::before{color:var(--coral)}
+.dress-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+@media(max-width:560px){.dress-grid{grid-template-columns:1fr}}
+.dc{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.3rem}
+.dc h4{font-weight:700;margin-bottom:.8rem;color:var(--gold)}
+.dl{list-style:none;display:flex;flex-direction:column;gap:.42rem}
+.dl li{font-size:.86rem;padding-left:1.3rem;position:relative}
+.dl li::before{content:'✓';position:absolute;left:0;color:var(--green);font-weight:700}
+.dl.no li::before{content:'✗';color:var(--coral)}
+.apps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.1rem}
+.app{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.3rem;display:flex;gap:.9rem;align-items:flex-start}
+.app .ai{font-size:1.8rem;flex-shrink:0}
+.app h4{font-weight:700;margin-bottom:.3rem;font-size:.92rem}
+.app p{font-size:.82rem;color:rgba(255,255,255,.62)}
+.resto-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.1rem}
+.rc{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.3rem}
+.rc .em{font-size:1.7rem;margin-bottom:.6rem}
+.rc h4{font-size:.97rem;font-weight:700;margin-bottom:.2rem}
+.rc .area{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:.45rem}
+.rc p{font-size:.84rem;color:rgba(255,255,255,.68)}
+.pr{margin-top:.45rem;color:var(--gold);font-weight:700;font-size:.85rem}
+.check-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.75rem}
+.ci{background:var(--card);border:1px solid var(--border);border-radius:11px;padding:.9rem 1rem;transition:opacity .3s,border-color .3s}
+.ci.done{opacity:.6;border-color:rgba(74,222,128,.35)}
+.chk-real{display:none}
+.ci label{display:flex;align-items:flex-start;gap:.75rem;cursor:pointer;font-size:.84rem;width:100%;-webkit-tap-highlight-color:transparent}
+.chk-box{width:24px;height:24px;min-width:24px;border:2px solid var(--gold);border-radius:6px;flex-shrink:0;margin-top:.05rem;transition:all .2s;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700}
+.chk-real:checked + label .chk-box{background:var(--green);border-color:var(--green);color:#000}
+.chk-real:checked + label .chk-box::after{content:'✓'}
+.chk-real:checked + label .chk-text{text-decoration:line-through;opacity:.45}
+.check-progress{height:6px;background:rgba(255,255,255,.08);border-radius:6px;margin-bottom:.6rem;overflow:hidden}
+.check-progress-bar{height:100%;background:linear-gradient(90deg,var(--gold),var(--green));border-radius:6px;transition:width .4s ease;width:0%}
+.check-status{font-size:.8rem;color:var(--muted);margin-bottom:1.4rem}
+.check-status strong{color:var(--green)}
+.sync-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--muted);margin-right:5px;vertical-align:middle;transition:background .3s}
+.sync-dot.live{background:var(--green)}
+.fab{position:fixed;bottom:1.4rem;right:1.4rem;z-index:500;background:linear-gradient(135deg,var(--gold),var(--coral));color:#000;border:none;border-radius:50px;padding:.75rem 1.25rem;font-weight:700;font-size:.83rem;cursor:pointer;box-shadow:0 4px 24px rgba(212,168,83,.5);display:flex;align-items:center;gap:.45rem;transition:transform .15s}
+.fab:hover{transform:scale(1.04)}
+.fab-badge{background:rgba(0,0,0,.25);color:#fff;border-radius:50px;padding:.1rem .5rem;font-size:.7rem;font-weight:700;min-width:1.3rem;text-align:center}
+@media(max-width:600px){.fab{bottom:.9rem;right:.9rem;padding:.65rem 1rem;font-size:.8rem}}
+footer{background:rgba(255,255,255,.02);border-top:1px solid var(--border);padding:2.5rem 1.5rem;text-align:center}
+footer h3{font-family:'Playfair Display',serif;font-size:1.9rem;margin-bottom:.4rem;color:var(--gold)}
+.fl{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;margin-top:1.4rem}
+.fl a{color:var(--gold);font-size:.78rem;padding:.25rem .7rem;border:1px solid rgba(212,168,83,.3);border-radius:50px}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--deep)}::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-img"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">✈️ 5 jenter · 13–20 Juli 2026 · Málaga &amp; Marbella</p>
+    <h1>Ultimate<br>Malaga Guide</h1>
+    <p class="hero-sub">Alt dere trenger for den perfekte uken — dagsplan, uteliv, transport og tips</p>
+    <div class="hero-tags">
+      <span class="tag">7 partykvelder</span>
+      <span class="tag">Pangea Puerto Banús</span>
+      <span class="tag">Playa Padre BOHO Sunday</span>
+      <span class="tag">FITZ Natt</span>
+      <span class="tag">Katamaran</span>
+      <span class="tag">Puerto Banús x2</span>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <span class="nav-logo">🌞 Ultimate Malaga Guide</span>
+    <div class="nav-links">
+      <a href="#plan">Dagsplan</a>
+      <a href="#marbella">Marbella</a>
+      <a href="#malaga">Málaga</a>
+      <a href="#transport">Transport</a>
+      <a href="#crowd">Crowd</a>
+      <a href="#inngang">Inngang</a>
+      <a href="#sjekkliste">✅ Sjekkliste</a>
+      <div id="g_translate_el"></div>
+      <button class="translate-btn" id="translateBtn" onclick="doTranslate()">🇫🇮 Käännä suomeksi</button>
+    </div>
+  </div>
+</nav>
+
+<!-- Translate modal -->
+<div class="translate-tip" id="translateTip" style="max-width:320px">
+  <strong>🇫🇮 Käännös suomeksi / 🇳🇴 Oversett til finsk</strong>
+  <div style="margin:.6rem 0;border-top:1px solid rgba(255,255,255,.1);padding-top:.6rem">
+    <strong style="color:#fff;font-size:.85rem">Vaihtoehto 1 — Chrome (helpoin):</strong><br>
+    Avaa tiedosto <strong>Google Chromessa</strong> → napsauta sivua <strong>hiiren oikealla</strong> → valitse <em>"Käännä suomeksi"</em>. Koko sivu kääntyy automaattisesti!
+  </div>
+  <div style="margin:.6rem 0;border-top:1px solid rgba(255,255,255,.1);padding-top:.6rem">
+    <strong style="color:#fff;font-size:.85rem">Vaihtoehto 2 — Google Translate:</strong><br>
+    Mene osoitteeseen <a href="https://translate.google.com" target="_blank" style="color:var(--gold)">translate.google.com</a>, valitse <em>Asiakirjat</em> → lataa tämä HTML-tiedosto → käännä norjasta suomeksi.
+  </div>
+  <button class="close-tip" onclick="document.getElementById('translateTip').style.display='none'">Sulje ✕</button>
+</div>
+
+<script>
+var _translated = false;
+function googleTranslateElementInit() {
+  try {
+    new google.translate.TranslateElement({ pageLanguage:'no', includedLanguages:'fi', autoDisplay:false }, 'g_translate_el');
+  } catch(e) {}
+}
+function doTranslate() {
+  var combo = document.querySelector('.goog-te-combo');
+  if (combo) {
+    if (!_translated) {
+      combo.value = 'fi'; combo.dispatchEvent(new Event('change'));
+      document.getElementById('translateBtn').textContent = '🇳🇴 Tilbake til norsk';
+      _translated = true;
+    } else {
+      combo.value = ''; combo.dispatchEvent(new Event('change'));
+      document.getElementById('translateBtn').textContent = '🇫🇮 Käännä suomeksi';
+      _translated = false;
+    }
+  } else {
+    var tip = document.getElementById('translateTip');
+    tip.style.display = tip.style.display === 'block' ? 'none' : 'block';
+  }
+}
+</script>
+<script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" onerror="console.log('Google Translate widget not available')"></script>
+
+<!-- OVERVIEW -->
+<section>
+<div class="container">
+  <p class="section-label">Oversikt</p>
+  <h2 class="section-title">Uken på et blikk</h2>
+
+  <div class="addr-box">
+    <div class="ai">🏠</div>
+    <div>
+      <h4>Calle Jinetes 16, Esc. 6, Planta 2A · 29012 Málaga Sentrum + eget basseng!</h4>
+      <p>Dere bor MIDT i gamlebyen — <strong>3 minutters gange</strong> fra Calle Granada og de beste tapasbarene. Dere kan gå hjem fra de fleste Málaga-kvelder. Og dere har basseng hjemme 🏊</p>
+      <div class="walk-pills">
+        <span class="wp">🚶 Calle Granada · 3 min</span>
+        <span class="wp">🚶 La Tranca (tapas) · 5 min</span>
+        <span class="wp">🚶 Liceo · 7 min</span>
+        <span class="wp">🚶 Plaza Uncibay/Andén · 5 min</span>
+        <span class="wp">🚕 Puerto Banús/Marbella · 35 min</span>
+        <span class="wp">🚕 Flyplass · 15 min</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="overview-grid">
+    <div class="ov-card"><div class="big">7</div><div class="lbl">Kvelder ute</div></div>
+    <div class="ov-card"><div class="big">1</div><div class="lbl">Marbella natt</div></div>
+    <div class="ov-card"><div class="big">06:50</div><div class="lbl">🇳🇴 Fly man. 20.</div></div>
+    <div class="ov-card"><div class="big">17:35</div><div class="lbl">🇫🇮 Fly man. 20.</div></div>
+    <div class="ov-card"><div class="big">~€120</div><div class="lbl">Transport p.p.</div></div>
+    <div class="ov-card"><div class="big">3 min</div><div class="lbl">Gange til barer</div></div>
+  </div>
+
+  <div class="alert alert-red">
+    <div class="alert-icon">✈️</div>
+    <div>
+      <strong>Viktig om flyene</strong>
+      <span style="color:rgba(255,255,255,.8)"><em>🇳🇴 Norske jenter:</em> fly fra Oslo kl. 06:25 den 13. juli → ankommer Málaga ~10:30 (vekking ~03:30). Returnfly fra Málaga kl. <strong>06:50 mandag 20. juli</strong> — forlat festen søndag 03:15!<br><br><em>🇫🇮 Finske jenter:</em> Finnair Helsinki → Málaga kl. <strong>13:05</strong> mandag 13. juli. Returnfly Málaga → Helsinki kl. <strong>17:35 mandag 20. juli</strong> — dere kan sove ut og nyte mandagsformiddagen! Ta taxi til flyplassen ca. 15:30.</span>
+    </div>
+  </div>
+
+  <div class="alert alert-gold">
+    <div class="alert-icon">⚠️</div>
+    <div>
+      <strong>Pass er obligatorisk i Puerto Banús!</strong>
+      Ta alltid med <strong>pass</strong> (ikke bare ID-kort) på Marbella-kvelden. Alle steder er 18+, men Puerto Banús-klubber er strenge på legitimasjon.
+    </div>
+  </div>
+
+  <div class="alert alert-pink">
+    <div class="alert-icon">📅</div>
+    <div>
+      <strong>Book dette FØR avreise!</strong>
+      Playa Padre søndag → bord via <a href="https://www.clubbable.com/Marbella/Playa-Padre" target="_blank">Clubbable</a> · Pangea fredag → gjesteliste via <a href="https://www.clubbable.com/Marbella" target="_blank">Clubbable</a> · Katamaran → <a href="https://boatpartymalaga.com/en/" target="_blank">boatpartymalaga.com</a> · Minivaner → <a href="https://ajmarbellataxis.com" target="_blank">ajmarbellataxis.com</a>
+    </div>
+  </div>
+</div>
+</section>
+
+<hr class="divider"/>
+
+<!-- DAGSPLAN -->
+<section id="plan">
+<div class="container">
+  <p class="section-label">Juli 2026</p>
+  <h2 class="section-title">Dag for dag</h2>
+  <p class="section-intro">Komplett plan for alle 7 kvelder. Fredag <em>og</em> lørdag er begge Puerto Banús — FITZ + Pangea. Lørdager er enda bedre enn fredager. Søndag er Playa Padre BOHO — dagtid i Marbella, tidlig hjem og hvil før avreise. 🛫</p>
+
+  <div class="days-grid">
+
+    <!-- DAG 1 — MAN 13 -->
+    <div class="day-card">
+      <div class="day-header">
+        <div class="dn">13</div>
+        <div class="di">
+          <div class="dd">Mandag · Juli · Ankomst</div>
+          <div class="dt">✈️ Ankommer Málaga</div>
+          <div class="dv">🇳🇴 OSL 06:25 → ~10:30 · 🇫🇮 HEL 13:05 → ~15:00</div>
+        </div>
+      </div>
+      <div class="day-body">
+        <div class="day-sections">
+          <div class="ds">
+            <h4>☀️ Dagtid</h4>
+            <ul class="act">
+              <li><span class="ic">🛬</span><span>🇳🇴 Norske ankommer ~10:30 · 🇫🇮 Finske ankommer ~15:00. Alle tar individuelle taxier til Calle Jinetes 16 — <span class="price"><span class="e">€15–20</span><span class="n">NOK 177–236</span></span> per taxi</span></li>
+              <li><span class="ic">🏰</span><span>Sjekk inn, utforsk nabolaget — Alcazaba (maurisk festning) er 5 min gange og gratis utenfra</span></li>
+              <li><span class="ic">🛍️</span><span>Vandre Calle Larios og Playa de la Malagueta om dere orker. Ellers: bass og sol hjemme 🏊</span></li>
+            </ul>
+          </div>
+          <div class="ds night">
+            <h4>🌙 Første kveld</h4>
+            <ul class="act">
+              <li><span class="tm">21:00</span><span>Vorspiel hjemme — hent vin på Mercadona eller Lidl (2 min gange) 🥂</span></li>
+              <li><span class="tm">23:00</span><span>Gå rett ut til <strong>Calle Granada</strong> (3 min!) — bar-hop som spanjoler gjør</span></li>
+              <li><span class="tm">01:30</span><span>Lett første natt — <strong>Liceo</strong> (7 min gange) for en avslutter, eller rett hjem</span></li>
+            </ul>
+            <div class="tip">Dere har vært oppe siden 03:30 — ta det rolig. 7 festkvelder igjen!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAG 2 — TIR 14 -->
+    <div class="day-card">
+      <div class="day-header">
+        <div class="dn">14</div>
+        <div class="di">
+          <div class="dd">Tirsdag · Juli</div>
+          <div class="dt">🏊 Basseng &amp; stranddag</div>
+          <div class="dv">Dere har basseng hjemme — perfekt recovery-dag</div>
+        </div>
+      </div>
+      <div class="day-body">
+        <div class="day-sections">
+          <div class="ds">
+            <h4>☀️ Dagtid</h4>
+            <ul class="act">
+              <li><span class="ic">🏊</span><span><strong>Bassenget hjemme</strong> — ligge i solen, snakke, hvile. Ingen behov for taxi i dag!</span></li>
+              <li><span class="ic">🏖️</span><span>Alternativt: <strong>Playa de la Malagueta</strong> (taxi <span class="price"><span class="e">€8</span><span class="n">NOK 94</span></span> t/r for gruppen) — bystranden med strandbar og espetos (grillede sardiner på pinne)</span></li>
+              <li><span class="ic">🍦</span><span>Heladería Ibense (5 min gange) — beste iskrem i Málaga</span></li>
+            </ul>
+          </div>
+          <div class="ds night">
+            <h4>🌙 Kveld &amp; Natt</h4>
+            <ul class="act">
+              <li><span class="tm">21:00</span><span>Vorspiel 🥂</span></li>
+              <li><span class="tm">23:00</span><span>Tapas på <strong>La Tranca</strong> (5 min gange) — beste tapasbar i Málaga</span></li>
+              <li><span class="tm">01:30</span><span><strong><a href="https://malaga.costasur.com/sites/discoteca-el-liceo/en/index.html" target="_blank">Liceo</a></strong> (7 min gange) — ikonisk 1800-talls palass, disko i helgene 🎶</span></li>
+              <li><span class="tm">04:00</span><span>Gå hjem 🚶‍♀️</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAG 3 — ONS 15 -->
+    <div class="day-card">
+      <div class="day-header">
+        <div class="dn">15</div>
+        <div class="di">
+          <div class="dd">Onsdag · Juli</div>
+          <div class="dt">⛵ Katamaran-dag!</div>
+          <div class="dv">Marbella og kysten fra sjøen — pool, musikk og Middelhavet</div>
+        </div>
+      </div>
+      <div class="day-body">
+        <div class="day-sections">
+          <div class="ds">
+            <h4>☀️ Katamaran</h4>
+            <ul class="act">
+              <li><span class="ic">⛵</span><span>Book <strong>party catamaran</strong> fra Málaga eller Marbella via <a href="https://boatpartymalaga.com/en/" target="_blank">boatpartymalaga.com</a> eller <a href="https://www.getyourguide.com/marbella-l1217/cruises-boat-tours-tc48/" target="_blank">GetYourGuide</a>. <span class="price"><span class="e">€35–50</span><span class="n">NOK 413–590</span></span> p.p. inkl. 2 drinks</span></li>
+              <li><span class="ic">🐬</span><span>Delfiner, snorkling, musikk på dekk, sol og Middelhavet fra en ny vinkel 🌊</span></li>
+              <li><span class="ic">🏊</span><span>Hopp fra båten og svøm — klar himmelblå sikt</span></li>
+              <li><span class="ic">📅</span><span><strong>Tips:</strong> Sjekk at katamaranen passer onsdager. Alternativt: torsdag 16. Bestill på forhånd!</span></li>
+            </ul>
+          </div>
+          <div class="ds night">
+            <h4>🌙 Kveld etter katamaranen</h4>
+            <ul class="act">
+              <li><span class="tm">20:00</span><span>Hjem, dusj, hvil — sjødager er slitsomme på godt vis</span></li>
+              <li><span class="tm">22:00</span><span>Vorspiel 🥂</span></li>
+              <li><span class="tm">00:00</span><span>Bar-crawl langs <strong>Calle Granada</strong> og <strong>Plaza Uncibay</strong> (alt til fots)</span></li>
+              <li><span class="tm">01:30</span><span><strong><a href="https://discotecaanden.com/en/" target="_blank">Andén</a></strong> eller <strong><a href="https://malaga.costasur.com/sites/discoteca-el-liceo/en/index.html" target="_blank">Liceo</a></strong> — dans til morgenen 🎶</span></li>
+              <li><span class="tm">04:00</span><span>Gå hjem 🚶‍♀️</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAG 4 — TOR 16 -->
+    <div class="day-card">
+      <div class="day-header">
+        <div class="dn">16</div>
+        <div class="di">
+          <div class="dd">Torsdag · Juli</div>
+          <div class="dt">🌊 Nerja dagtur</div>
+          <div class="dv">Costa del Sols vakreste strand — Playa Burriana</div>
+        </div>
+      </div>
+      <div class="day-body">
+        <div class="day-sections">
+          <div class="ds">
+            <h4>☀️ Dagtur til Nerja</h4>
+            <ul class="act">
+              <li><span class="ic">🚌</span><span>Buss fra Málaga busstasjon (15 min gange fra dere) ~09:30. <span class="price"><span class="e">€4</span><span class="n">NOK 47</span></span> p.p. enkeltbillett, 45 min</span></li>
+              <li><span class="ic">🏝️</span><span><strong>Playa Burriana</strong> — krystallklart vann, gyldent sand og dramatiske klipper. En av Spanias vakreste strender</span></li>
+              <li><span class="ic">🍽️</span><span>Lunsj på <strong>Ayo's</strong> på stranden — berømt paella over vedild. <span class="price"><span class="e">€15–20</span><span class="n">NOK 177–236</span></span> p.p.</span></li>
+              <li><span class="ic">🚌</span><span>Buss tilbake ~18:00. <span class="price"><span class="e">€4</span><span class="n">NOK 47</span></span> p.p.</span></li>
+            </ul>
+          </div>
+          <div class="ds night">
+            <h4>🌙 Torsdag kveld</h4>
+            <ul class="act">
+              <li><span class="tm">21:00</span><span>Vorspiel 🥂</span></li>
+              <li><span class="tm">23:00</span><span>Tapas på <strong>La Tranca</strong> → bar-crawl <strong>Calle Granada</strong> og <strong>Calle Beatas</strong></span></li>
+              <li><span class="tm">01:30</span><span><strong>Andén</strong> (5 min gange) eller <strong>Liceo</strong> (7 min) — dans!</span></li>
+              <li><span class="tm">04:00</span><span>Gå hjem 🚶‍♀️ — i morgen er Puerto Banús!</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAG 5 — FRE 17 — PANGEA/FITZ -->
+    <div class="day-card mb">
+      <div class="day-header">
+        <div class="dn">17</div>
+        <div class="di">
+          <div class="dd">Fredag · Juli <span class="badge b-pink" style="margin-left:.5rem">MARBELLA NATT #1</span></div>
+          <div class="dt">🎶 Pangea + FITZ — Puerto Banús</div>
+          <div class="dv">Fredager er store i Puerto Banús — start ved havna, avslutt på Pangea</div>
+        </div>
+      </div>
+      <div class="day-body">
+        <div class="day-sections">
+          <div class="ds">
+            <h4>☀️ Dagtid — spar energi!</h4>
+            <ul class="act">
+              <li><span class="ic">🏊</span><span>Bassenget hjemme eller Playa de la Malagueta — ligge flatt i solen</span></li>
+              <li><span class="ic">😴</span><span>Lur 17:00–19:00. Start kvelden frisk!</span></li>
+              <li><span class="ic">💅</span><span>Puerto Banús krever elegante kjoler og heels/fine sandaler</span></li>
+            </ul>
+          </div>
+          <div class="ds night">
+            <h4>🌙 Puerto Banús NATT</h4>
+            <ul class="act">
+              <li><span class="tm">21:00</span><span>Vorspiel hjemme 🥂🥂🥂</span></li>
+              <li><span class="tm">23:30</span><span>Minivan-taxi til Puerto Banús (45 min). Book <strong>AJ Marbella Taxis</strong> på forhånd: <span class="price"><span class="e">€90–112</span><span class="n">NOK 1 062–1 322</span></span> for hele gruppen</span></li>
+              <li><span class="tm">00:15</span><span>Gå langs <strong>Puerto Banús-havna</strong> — yachtene, barer ved vannet, pre-drinks i det fri</span></li>
+              <li><span class="tm">01:00</span><span><strong>FITZ</strong> — varm opp her, yngre og mer energisk crowd</span></li>
+              <li><span class="tm">02:30</span><span><strong>Pangea</strong> — luksus, VIP-vibes, topper på natta. Gjesteliste via <a href="https://www.clubbable.com/Marbella" target="_blank">Clubbable</a> = gratis for jenter 🎉</span></li>
+              <li><span class="tm">04:30</span><span>Taxi hjem — avtal henting på forhånd!</span></li>
+            </ul>
+            <div class="tip"><strong>Tips:</strong> Sjekk events på <a href="https://www.lovebanus.com" target="_blank">lovebanus.com</a> for spesialaftener fredag 17. · Gjesteliste via <a href="https://www.clubbable.com/Marbella" target="_blank">Clubbable</a> er gratis for jenter.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAG 6 — LØR 18 — PUERTO BANÚS NATT 2 -->
+    <div class="day-card">
+      <div class="day-header">
+        <div class="dn">18</div>
+        <div class="di">
+          <div class="dd">Lørdag · Juli <span class="badge b-pink" style="margin-left:.5rem">PUERTO BANÚS NATT 2 🔥</span></div>
+          <div class="dt">🎉 FITZ + Pangea — tilbake til Puerto Banús!</div>
+          <div class="dv">Lørdager er enda bedre enn fredager — størst crowd, beste DJ-lineup</div>
+        </div>
+      </div>
+      <div class="day-body">
+        <div class="day-sections">
+          <div class="ds">
+            <h4>☀️ Recovery-dag</h4>
+            <ul class="act">
+              <li><span class="ic">🏊</span><span>Bassenget hjemme — sov ut etter fredag i Puerto Banús</span></li>
+              <li><span class="ic">🍽️</span><span>Sen lunsj, drikk masse vann, gjør seg klar igjen</span></li>
+              <li><span class="ic">😴</span><span>Hvil 16:00–18:30 — enda en lang natt i vente!</span></li>
+            </ul>
+          </div>
+          <div class="ds night">
+            <h4>🌙 Lørdag NATT — Puerto Banús</h4>
+            <ul class="act">
+              <li><span class="tm">21:00</span><span>Vorspiel hjemme 🥂🥂</span></li>
+              <li><span class="tm">23:00</span><span>Minivan til Puerto Banús 🚐 — pre-booket!</span></li>
+              <li><span class="tm">00:00</span><span>Bar-crawl langs kaia — se og bli sett 🌟</span></li>
+              <li><span class="tm">01:30</span><span><strong><a href="https://www.lovebanus.com/explore/night-life/fitz-marbella-nightclub" target="_blank">FITZ</a></strong> — 3 etasjer, LED-vegger, åpen terrasse. Lørdager er peak 🎧</span></li>
+              <li><span class="tm">03:30</span><span><strong>Pangea</strong> (eller fortsett på FITZ) — dans til 05:00+</span></li>
+              <li><span class="tm">05:00</span><span>Minivan hjem 🚐 — bestilt på forhånd</span></li>
+            </ul>
+            <div class="tip"><strong>Hvorfor Puerto Banús igjen?</strong> Anmeldelser bekrefter: lørdager er bedre enn fredager — større crowd, internasjonalt publikum og best DJ-lineup. Málaga-klubbene har dårlige anmeldelser (Sala Gold: 1.9/5 på TripAdvisor). Puerto Banús er det riktige valget!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAG 7 — SØN 19 — PLAYA PADRE + SISTE KVELD -->
+    <div class="day-card last">
+      <div class="day-header">
+        <div class="dn">19</div>
+        <div class="di">
+          <div class="dd">Søndag · Juli <span class="badge b-coral" style="margin-left:.5rem">⏰ FLY 06:50 MANDAG 🇳🇴</span></div>
+          <div class="dt">🌊 Playa Padre BOHO Sunday + Siste natt</div>
+          <div class="dv">Costa del Sols beste søndagsparty — strand, DJ, boho-vibes → siste kveld i Málaga</div>
+        </div>
+      </div>
+      <div class="day-body">
+        <div class="day-sections">
+          <div class="ds">
+            <h4>🌊 Playa Padre 12–20</h4>
+            <ul class="act">
+              <li><span class="ic">🚕</span><span>Minivan til Marbella ~11:30. <span class="price"><span class="e">€90–112</span><span class="n">NOK 1 062–1 322</span></span> for gruppen</span></li>
+              <li><span class="ic">🏖️</span><span><strong>Playa Padre "BOHO Sundays"</strong> — kjent som det beste søndagspartyet på Costa del Sol. Strand direkte, DJer, levende musikk, chillede beats, cocktails og mat. Topper 15:00–18:00 🎶</span></li>
+              <li><span class="ic">💰</span><span>Gratis inngang · bestill bord/seng via <a href="https://www.clubbable.com/Marbella/Playa-Padre" target="_blank">Clubbable</a> eller <a href="https://playapadre.com" target="_blank">playapadre.com</a></span></li>
+              <li><span class="ic">👗</span><span>Dresscode: Mediterranean boho-chic — blomsterkjoler, sandaler, sommer 🌸</span></li>
+              <li><span class="ic">🚕</span><span>Taxi hjem ~19:30. Ankommer Calle Jinetes ~20:15</span></li>
+            </ul>
+          </div>
+          <div class="ds night">
+            <h4>🏠 Kveld — hvil og pakk</h4>
+            <ul class="act">
+              <li><span class="tm">20:30</span><span>Hjem, dusj, mat 🛁</span></li>
+              <li><span class="tm">22:00</span><span>Pakk bagasjen — gjør det NÅ, ikke kl. 04!</span></li>
+              <li><span class="tm">23:00</span><span>Siste glass på terrassen eller en rolig øl på nabolaget 🥂</span></li>
+              <li><span class="tm" style="color:var(--coral)">03:00</span><span style="color:var(--coral)">⏰ 🇳🇴 I seng — taxi kl. 04:00, fly 06:50</span></li>
+            </ul>
+            <div class="tip" style="background:rgba(255,107,107,.07);border:1px solid rgba(255,107,107,.25)"><strong>⏰ 🇳🇴 Norske:</strong> Taxi 04:00 → flyplass ~04:20 → sjekk inn → fly 06:50 ✓</div>
+            <div class="tip" style="background:rgba(74,222,128,.06);border:1px solid rgba(74,222,128,.3);margin-top:.5rem"><strong>😴 🇫🇮 Finske:</strong> Sov ut → frokost i ro → taxi ca. 15:30 → fly 17:35 ✓</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAG 8 — MAN 20 -->
+    <div class="day-card">
+      <div class="day-header">
+        <div class="dn">20</div>
+        <div class="di">
+          <div class="dd">Mandag · Juli · Avreise</div>
+          <div class="dt">✈️ 🇳🇴 06:50 → Oslo · 🇫🇮 17:35 → Helsinki</div>
+          <div class="dv">Hjem med de beste minnene — og sun tan 🌞</div>
+        </div>
+      </div>
+      <div class="day-body">
+        <div class="day-sections">
+          <div class="ds">
+            <h4>⏰ 🇳🇴 Avreiseplan (norske jenter)</h4>
+            <ul class="act">
+              <li><span class="tm">03:15</span><span>Forlat festen</span></li>
+              <li><span class="tm">03:22</span><span>Gange hjem (7 min)</span></li>
+              <li><span class="tm">03:35</span><span>Hente bagasje — pakk SØNDAG KVELD!</span></li>
+              <li><span class="tm">04:00</span><span>Pre-booket taxi til flyplass AGP</span></li>
+              <li><span class="tm">04:20</span><span>Ankomst flyplass</span></li>
+              <li><span class="tm">06:50</span><span>Fly hjem ✈️</span></li>
+            </ul>
+            <div class="tip" style="background:rgba(74,222,128,.06);border:1px solid rgba(74,222,128,.3);margin-top:.8rem"><strong>🇫🇮 Finske jenter:</strong> Fly Málaga → Helsinki kl. 17:35. Sov ut, spis frokost i ro — taxi til flyplassen ca. 15:30. God tur! 🛫</div>
+          </div>
+          <div class="ds">
+            <h4>💛 Dere reiser hjem med...</h4>
+            <ul class="act">
+              <li><span class="ic">🎶</span><span>Pangea og FITZ i Puerto Banús</span></li>
+              <li><span class="ic">🌊</span><span>Playa Padre BOHO Sunday</span></li>
+              <li><span class="ic">🎶</span><span>To netter i Puerto Banús — FITZ + Pangea</span></li>
+              <li><span class="ic">⛵</span><span>Katamaran på Middelhavet</span></li>
+              <li><span class="ic">🏝️</span><span>Playa Burriana, Nerja</span></li>
+              <li><span class="ic">🥂</span><span>7 kvelder ute fra Calle Jinetes</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<hr class="divider"/>
+
+<!-- MARBELLA VENUES -->
+<section id="marbella">
+<div class="container">
+  <p class="section-label">Puerto Banús &amp; Marbella</p>
+  <h2 class="section-title">Stedene i Marbella</h2>
+  <div class="venues-grid">
+
+    <div class="vc">
+      <div class="vc-img" style="background-image:url('https://images.unsplash.com/photo-1574015974293-817f0ebebb74?w=800&auto=format&fit=crop')">
+        <div class="vc-badge"><span class="badge b-pink">Fre 17. + Lør 18. juli</span></div>
+      </div>
+      <div class="vc-body">
+        <div class="vc-name">Pangea + FITZ</div>
+        <div class="vc-loc">📍 Puerto Banús</div>
+        <span class="ct ct-mixed">20–35 · internasjonal crowd</span>
+        <div class="vc-desc">To netter på rad! Start på FITZ (yngre, mer energisk, 3 etasjer, LED-vegger) og avslutt på Pangea (luksus VIP-vibes). Lørdager er faktisk bedre enn fredager — større crowd, internasjonalt publikum. Gjesteliste = gratis for jenter.</div>
+        <div class="vmr"><span>🕐</span><span>FITZ fra 01:00 · Pangea topper 02:30–05:00</span></div>
+        <div class="vmr"><span>💰</span><span>Gratis via gjesteliste · <a href="https://www.clubbable.com/Marbella" target="_blank">Clubbable</a></span></div>
+        <div class="vmr"><span>🎵</span><span>Sjekk spesialaftener: <a href="https://www.lovebanus.com" target="_blank">lovebanus.com</a></span></div>
+        <a href="https://clubbookers.com/marbella/clubs/pangea/" target="_blank" class="vc-cta">Book Pangea VIP →</a>
+      </div>
+    </div>
+
+    <div class="vc">
+      <div class="vc-img" style="background-image:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&auto=format&fit=crop')">
+        <div class="vc-badge"><span class="badge b-gold">Søndag 19. juli</span></div>
+      </div>
+      <div class="vc-body">
+        <div class="vc-name">Playa Padre</div>
+        <div class="vc-loc">📍 Marbella — strand direkte</div>
+        <span class="ct ct-young">20–35 · boho og sosialt</span>
+        <div class="vc-desc">BOHO Sundays er Costa del Sols beste søndagsparty. Strand direkte, top DJer, levende musikk, innovative cocktails og mat. En av de råeste stedene på Costa del Sol.</div>
+        <div class="vmr"><span>🕐</span><span>Søndager fra 12:00 — topper 15:00–18:00</span></div>
+        <div class="vmr"><span>💰</span><span>Gratis inngang · bord via <a href="https://www.clubbable.com/Marbella/Playa-Padre" target="_blank">Clubbable</a></span></div>
+        <div class="vmr"><span>👗</span><span>Mediterranean boho-chic — blomsterkjoler, sandaler</span></div>
+        <a href="https://playapadre.com/inicio-en/" target="_blank" class="vc-cta">Playa Padre →</a>
+      </div>
+    </div>
+
+    <div class="vc">
+      <div class="vc-img" style="background-image:url('https://images.unsplash.com/photo-1598387993441-a364f854cbe4?w=800&auto=format&fit=crop')">
+        <div class="vc-badge"><span class="badge b-pink">Fre + Lør · Puerto Banús</span></div>
+      </div>
+      <div class="vc-body">
+        <div class="vc-name">FITZ</div>
+        <div class="vc-loc">📍 Puerto Banús · Rio Verde</div>
+        <span class="ct ct-young">20–30 · internasjonal og energisk</span>
+        <div class="vc-desc">Nyåpnet 2024 — nå Costa del Sols heteste klubb. 3 etasjer, LED-vegger, åpen terrasse og superstar DJ-er (Jason Derulo, Maluma m.fl.). Lørdager er peak.</div>
+        <div class="vmr"><span>💰</span><span>Ingen inngangsavgift · gjesteliste via <a href="https://www.clubbable.com/Marbella" target="_blank">Clubbable</a></span></div>
+        <div class="vmr"><span>🕐</span><span>Åpner 23:00 · topper 02:00–05:00</span></div>
+        <a href="https://www.lovebanus.com/explore/night-life/fitz-marbella-nightclub" target="_blank" class="vc-cta">FITZ på Love Banus →</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<hr class="divider"/>
+
+<!-- PLAYA PADRE -->
+<section>
+<div class="container">
+  <p class="section-label">Søndag 19. Juli 2026</p>
+  <h2 class="section-title">🌊 Playa Padre — BOHO Sunday</h2>
+  <p class="section-intro">Direktestrand i Marbella, de beste DJene, levende musikk og boho-vibes. Kjent som Costa del Sols beste søndagsparty — en avslappet og varm start på siste dag.</p>
+  <div class="starlite-img" style="background-image:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1400&auto=format&fit=crop')">
+    <div class="starlite-text">
+      <h3>Playa Padre · BOHO Sundays</h3>
+      <p style="color:rgba(255,255,255,.75);font-size:.9rem">Marbella · Søndager fra 12:00 · Mediterranean boho-chic</p>
+    </div>
+  </div>
+  <div class="alert alert-gold">
+    <div class="alert-icon">🌊</div>
+    <div><strong>BOHO Sunday er Costa del Sols beste søndagsparty!</strong> Strand direkte, top DJer, levende musikk og artisan cocktails. Topper 15:00–18:00. Gratis inngang — reserver bord på <a href="https://www.clubbable.com/Marbella/Playa-Padre" target="_blank">Clubbable</a> eller <a href="https://playapadre.com" target="_blank">playapadre.com</a>.</div>
+  </div>
+  <div class="alert alert-subtle">
+    <div class="alert-icon">👗</div>
+    <div><strong>Dresscode: Mediterranean boho-chic</strong> — blomsterkjoler, sandaler, lette sommerplagg. Perfekt for en varm søndagsettermiddag på stranden.</div>
+  </div>
+  <div class="alert alert-red" style="margin-top:.8rem">
+    <div class="alert-icon">⚠️</div>
+    <div><strong>Ærlighet fra TripAdvisor-anmeldelser:</strong> Mange elsker det, men noen rapporterer om overprising (€18 cocktails) og uopplyste servicegebyr på regningen. Tips: sjekk regningen nøye, bruk bord-booking via Clubbable og ha kontroll på hva dere bestiller. Selve atmosfæren og stedet roses av de fleste!</div>
+  </div>
+</div>
+</section>
+
+<hr class="divider"/>
+
+<!-- MÁLAGA UTELIV -->
+<section id="malaga">
+<div class="container">
+  <p class="section-label">Málaga</p>
+  <h2 class="section-title">Málaga uteliv</h2>
+  <p class="section-intro">Dere bor 3 min fra alt. Ingen taxi nødvendig for gamlebyen. Ikke møt opp på klubb før 01:30 — det er tomt!</p>
+  <div class="venues-grid">
+
+    <div class="vc">
+      <div class="vc-img" style="background-image:url('https://images.unsplash.com/photo-1598387993441-a364f854cbe4?w=800&auto=format&fit=crop')">
+        <div class="vc-badge"><span class="badge b-coral">⚠️ Dårlige anmeldelser</span></div>
+      </div>
+      <div class="vc-body">
+        <div class="vc-name">Sala Gold</div>
+        <div class="vc-loc">📍 Calle Luis de Velázquez · sentrum</div>
+        <span class="ct ct-young">18–25 · yngst i Málaga</span>
+        <div class="vc-desc" style="color:rgba(255,107,107,.85)">⚠️ TripAdvisor: 1,9/5 av 117 anmeldelser — #100 av 130 uteliv i Málaga. Rapporterte problemer: slagsmål, mobiltyverier, ubehøvlede vakter, uoppgitte gebyrer. Ikke anbefalt.</div>
+        <div class="vmr"><span>💰</span><span>Inngang <span class="price"><span class="e">€5–10</span><span class="n">NOK 59–118</span></span></span></div>
+        <div class="vmr"><span>🕐</span><span>Åpner 01:00 — kom 01:30</span></div>
+        <a href="https://www.salagold.com/en/" target="_blank" class="vc-cta">salagold.com →</a>
+      </div>
+    </div>
+
+    <div class="vc">
+      <div class="vc-img" style="background-image:url('https://images.unsplash.com/photo-1575037614876-c38a4d44f5b8?w=800&auto=format&fit=crop')">
+        <div class="vc-badge"><span class="badge b-coral">Siden 1988 · Ukedager</span></div>
+      </div>
+      <div class="vc-body">
+        <div class="vc-name">Andén</div>
+        <div class="vc-loc">📍 Plaza Uncibay · 5 min gange!</div>
+        <span class="ct ct-young">20–28 · lokal og energisk</span>
+        <div class="vc-desc">To dansegulv, 4 barer, 6 VIP-seksjoner. Åpent til 07:30. Gangavstand fra leiligheten — og en av Málagas mest tradisjonsrike lørdager.</div>
+        <div class="vmr"><span>💰</span><span>Inngang <span class="price"><span class="e">€5–10</span><span class="n">NOK 59–118</span></span></span></div>
+        <div class="vmr"><span>🕐</span><span>Åpner 23:30 — topper 02:00–05:00</span></div>
+        <a href="https://discotecaanden.com/en/" target="_blank" class="vc-cta">discotecaanden.com →</a>
+      </div>
+    </div>
+
+    <div class="vc">
+      <div class="vc-img" style="background-image:url('https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=800&auto=format&fit=crop')">
+        <div class="vc-badge"><span class="badge b-gold">Legendarisk</span></div>
+      </div>
+      <div class="vc-body">
+        <div class="vc-name">Liceo</div>
+        <div class="vc-loc">📍 Calle Beatas · 7 min gange!</div>
+        <span class="ct ct-young">20–30 · lokal crowd</span>
+        <div class="vc-desc">Ikonisk klubb i et renovert 1800-talls palass med krystalikronene og lilla lys. Levende flamenco i ukedagene, disko i helgene.</div>
+        <div class="vmr"><span>💰</span><span>Ca. <span class="price"><span class="e">€5–10</span><span class="n">NOK 59–118</span></span></span></div>
+        <a href="https://malaga.costasur.com/sites/discoteca-el-liceo/en/index.html" target="_blank" class="vc-cta">Se Liceo →</a>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="margin-top:1.6rem">
+    <div class="alert alert-subtle">
+      <div class="alert-icon">🗺️</div>
+      <div><strong>Den perfekte Málaga-ruten (alt til fots!):</strong> Vorspiel hjemme → <strong>La Tranca</strong> (tapas, 5 min) → <strong>The Pharmacy</strong> (cocktails) → bar-crawl <strong>Calle Granada → Calle Beatas → Plaza Uncibay</strong> → slutt på <strong>Andén</strong> eller <strong>Liceo</strong> → gå hjem 🏠</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<hr class="divider"/>
+
+<!-- TRANSPORT -->
+<section id="transport">
+<div class="container">
+  <p class="section-label">Økonomi</p>
+  <h2 class="section-title">Transportbudsjett</h2>
+  <p class="section-intro">Full oversikt. Priser i EUR og NOK. Kurs: 1 EUR ≈ NOK 11,80.</p>
+
+  <div class="alert alert-green" style="margin-bottom:1.4rem">
+    <div class="alert-icon">🏠</div>
+    <div><strong>Calle Jinetes-fordelen!</strong> Dere kan gå hjem fra alle Málaga-kvelder — Calle Granada, Liceo og Andén er alle under 10 min til fots. Null taxikostnader i Málaga!</div>
+  </div>
+
+  <p class="table-scroll-hint">← bla for å se alt →</p>
+  <div class="table-scroll">
+  <table class="transport-table">
+    <thead><tr><th>Transport</th><th>Totalt (gruppe)</th><th>Per person</th><th>Notat</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>Flyplass → Calle Jinetes</strong><br><small style="color:var(--muted)">Norske jenter + finske separat</small></td>
+        <td>€15–20 per taxi<span class="nk">NOK 177–236 per bil</span></td>
+        <td>€3–5<span class="nk">NOK 35–59</span></td>
+        <td><span class="nt">1–2 taxier avh. av flyplan</span></td>
+      </tr>
+      <tr>
+        <td><strong>Marbella natt #1 t/r</strong> — Pangea/FITZ (fre. 17.)</td>
+        <td>€180–224<span class="nk">NOK 2 124–2 643</span></td>
+        <td>€36–45<span class="nk">NOK 425–531</span></td>
+        <td><span class="nt">Minivan t/r, inkl. sen retur</span></td>
+      </tr>
+      <tr>
+        <td><strong>Playa Padre t/r</strong> — søndag 19.</td>
+        <td>€180–224<span class="nk">NOK 2 124–2 643</span></td>
+        <td>€36–45<span class="nk">NOK 425–531</span></td>
+        <td><span class="nt">Dagtid t/r minivan</span></td>
+      </tr>
+      <tr>
+        <td><strong>Nerja buss</strong> t/r — torsdag 16.</td>
+        <td>€40<span class="nk">NOK 472</span></td>
+        <td>€8<span class="nk">NOK 94</span></td>
+        <td><span class="nt">Buss fra busstasjonen</span></td>
+      </tr>
+      <tr>
+        <td><strong>Marbella natt #2 t/r</strong> — FITZ/Pangea (lør. 18.)</td>
+        <td>€180–224<span class="nk">NOK 2 124–2 643</span></td>
+        <td>€36–45<span class="nk">NOK 425–531</span></td>
+        <td><span class="nt">Minivan t/r, inkl. sen retur</span></td>
+      </tr>
+      <tr>
+        <td><strong>Calle Jinetes → Flyplass</strong> — mandag 20.</td>
+        <td>€15–20<span class="nk">NOK 177–236</span></td>
+        <td>€3–4<span class="nk">NOK 35–47</span></td>
+        <td><span class="nt">Kl. ~04:00, 15 min</span></td>
+      </tr>
+      <tr>
+        <td><strong>TOTALT ESTIMERT</strong></td>
+        <td>€775–935<span class="nk">NOK 9 145–11 033</span></td>
+        <td>€155–187<span class="nk">NOK 1 829–2 207</span></td>
+        <td><span class="nt">Avh. av valg og prisvariasjon</span></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="alert alert-subtle">
+    <div class="alert-icon">💡</div>
+    <div><strong>Book minivan på forhånd:</strong> <a href="https://ajmarbellataxis.com/puerto-banus.html" target="_blank">AJ Marbella Taxis</a> eller <a href="https://www.marbellataxis.com" target="_blank">Marbella Taxis</a>. Ring og avtal henting for <em>begge</em> Puerto Banús-netter (fre. 17. og lør. 18.) — stol ikke på å finne minivan kl. 05:00 natt til søndag!</div>
+  </div>
+</div>
+</section>
+
+<hr class="divider"/>
+
+<!-- CROWD GUIDE -->
+<section id="crowd">
+<div class="container">
+  <p class="section-label">For dere</p>
+  <h2 class="section-title">Crowd-guide — 20–25 år</h2>
+  <div class="crowd-grid">
+    <div class="crd good">
+      <h4>✅ Best for 20–25-åringer</h4>
+      <ul>
+        <li><strong>Liceo og Andén, Málaga</strong> — lokal spansk studentvibe, gangavstand</li>
+        <li><strong>Playa Padre BOHO Sunday</strong> — avslappet, sosialt og ung crowd</li>
+        <li><strong>Havnebarer Puerto Banús</strong> — blandet alder, lett å snakke med folk</li>
+        <li><strong>FITZ fredager</strong> — yngre og mer energisk enn de andre</li>
+        <li><strong>Pangea fredager</strong> — internasjonal mix, luksusvibes</li>
+      </ul>
+    </div>
+    <div class="crd bad">
+      <h4>⚠️ Mer 30+ crowd — vær obs</h4>
+      <ul>
+        <li><strong>Olivia Valere</strong> — superluksus men 30–50+ crowd. Hopp over</li>
+        <li><strong>VIP bottle service-bord</strong> — der eldre rike menn sitter. Unngå</li>
+        <li><strong>Casino-events Marbella</strong> — klart eldre crowd</li>
+        <li><strong>De mest eksklusive barer langs kaia</strong> — luksuriøse men 35+</li>
+      </ul>
+    </div>
+    <div class="crd" style="border-color:rgba(212,168,83,.3)">
+      <h4 style="color:var(--gold)">💡 Praktiske tips</h4>
+      <ul>
+        <li>Gjesteliste-publikum er <strong>yngre</strong> enn de som betaler — bruk alltid inTime/Clubbable</li>
+        <li>Ha et kodeord mellom dere — si "vil ha vann" hvis noen er ukomfortabel</li>
+        <li>Stå i ring og dans med ryggen mot baren — naturlig forsvar</li>
+        <li>Erasmus-studenter overalt i Málaga om sommeren — lett å møte 20-åringer</li>
+        <li>Fem jenter samlet = mye tryggere og mer gøy enn å spre seg</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+
+<hr class="divider"/>
+
+<!-- INNGANG -->
+<section id="inngang">
+<div class="container">
+  <p class="section-label">Slik gjør dere det</p>
+  <h2 class="section-title">Inngang, gjestelister &amp; apper</h2>
+  <div class="alert alert-red" style="margin-bottom:1.5rem">
+    <div class="alert-icon">⚠️</div>
+    <div><strong>Pass obligatorisk i Puerto Banús!</strong> Klubbene i Puerto Banús sjekker legitimasjon og aksepterer ikke bare bankkort eller ID-app — ta med <strong>fysisk pass</strong>.</div>
+  </div>
+  <div class="apps-grid">
+    <div class="app"><div class="ai">📱</div><div><h4>inTime Marbella</h4><p>Den viktigste appen. Gjestelister, bordbooking, sanntidsoversikt. Last ned og registrer alle fem nå. <a href="https://intimemarbella.com/" target="_blank">intimemarbella.com</a></p></div></div>
+    <div class="app"><div class="ai">🎟️</div><div><h4>Clubbable</h4><p>Lag gruppe for alle fem. Gratis inngang for jenter via gjesteliste er standard i Puerto Banús. <a href="https://www.clubbable.com/Marbella" target="_blank">clubbable.com/Marbella</a></p></div></div>
+    <div class="app"><div class="ai">🌊</div><div><h4>Love Banus</h4><p>Beste side for events og pool parties. Sjekk uke 29 for spesialaftener med kjente DJer. <a href="https://www.lovebanus.com/" target="_blank">lovebanus.com</a></p></div></div>
+    <div class="app"><div class="ai">🎉</div><div><h4>Mode Parties</h4><p>Spesialaftenene i Puerto Banús. Kjøp billetter til events tidlig. <a href="https://modeparties.com/" target="_blank">modeparties.com</a></p></div></div>
+    <div class="app"><div class="ai">🚪</div><div><h4>Promotørene utenfor klubbene</h4><p>Rett utenfor Pangea og FITZ i Puerto Banús. Snakk med dem — fem jenter = nesten alltid gratis inngang innen midnatt.</p></div></div>
+    <div class="app"><div class="ai">🎫</div><div><h4>XCEED Events</h4><p>Billetter til alle Marbella-events akkurat 17–19. juli. <a href="https://xceed.me/en/marbella/events" target="_blank">xceed.me/marbella</a></p></div></div>
+  </div>
+</div>
+</section>
+
+<hr class="divider"/>
+
+<!-- DRESSCODE -->
+<section>
+<div class="container">
+  <p class="section-label">Kleskode</p>
+  <h2 class="section-title">Dresscode</h2>
+  <div class="dress-grid">
+    <div class="dc"><h4>✅ Puerto Banús — JA!</h4><ul class="dl"><li>Elegante kjoler, co-ords, jumpsuits</li><li>Heels, fine sandaler, espadrilles</li><li>Resort-chic sommerklær</li><li>Stylish bluser med fine bukser</li><li>Fine smykker og ordentlig styling</li></ul></div>
+    <div class="dc"><h4>❌ Puerto Banús — NEI!</h4><ul class="dl no"><li>Badeklær, bikini-topper som topp</li><li>Flip-flops / slippers</li><li>Treningsklær / sports-BH</li><li>Fancy dress / kostyme</li><li>For casual jeans/shorts</li></ul></div>
+    <div class="dc"><h4>✅ Málaga — JA!</h4><ul class="dl"><li>Sommerkjoler, fine shorts + bluse</li><li>Sandaler holder fint</li><li>Mer avslappet enn Puerto Banús</li><li>Komfortabel men stilig</li></ul></div>
+    <div class="dc"><h4>✅ Playa Padre — JA!</h4><ul class="dl"><li>Blomsterkjoler, lette sommerplagg</li><li>Sandaler og espadrilles</li><li>Boho-tilbehør, hår i naturlige bølger</li><li>Avslappet men stilig</li></ul></div>
+  </div>
+</div>
+</section>
+
+<hr class="divider"/>
+
+<!-- RESTAURANTER -->
+<section>
+<div class="container">
+  <p class="section-label">Maten</p>
+  <h2 class="section-title">Restaurantanbefalinger</h2>
+  <p class="section-intro">Spanjoler spiser ikke middag før 21:00 — bruk det i din favør: middag 21:30 → barer fra 23:00 → klubb fra 01:30.</p>
+  <div class="resto-grid">
+    <div class="rc"><div class="em">🎵</div><h4><a href="https://www.latranca.es/" target="_blank">La Tranca</a></h4><div class="area">Calle Beatas · 5 min gange</div><p>Málagas beste tapasbar. Autentisk, alltid full. Start alle kvelder her.</p><div class="pr">€€ · ca. NOK 235–350 p.p.</div></div>
+    <div class="rc"><div class="em">🍸</div><h4><a href="https://www.instagram.com/speakeasythepharmacy/" target="_blank">The Pharmacy</a></h4><div class="area">Calle García Briz · sentrum</div><p>Prisvinnende speakeasy cocktailbar — en av de beste i hele Spania. Perfekt aperitif!</p><div class="pr">€€ · ca. NOK 118–177 p.p.</div></div>
+    <div class="rc"><div class="em">🦐</div><h4><a href="https://losmellizos.net/en/malaga-restaurant/" target="_blank">Los Mellizos</a></h4><div class="area">Málaga sentrum</div><p>40 år gammel sjømatrestaurant. Beste boquerones, reker og fritert fisk i Málaga.</p><div class="pr">€€€ · ca. NOK 353–530 p.p.</div></div>
+    <div class="rc"><div class="em">🐙</div><h4><a href="https://laderiva.es/" target="_blank">La Deriva</a></h4><div class="area">Soho Málaga</div><p>Moderne andalusisk i Soho-kvarteret — grillet blekksprut, ibérico-svin, sjømat-paella.</p><div class="pr">€€€ · ca. NOK 353–530 p.p.</div></div>
+    <div class="rc"><div class="em">🥗</div><h4><a href="https://eltapeodecervantes.com/en" target="_blank">El Tapeo de Cervantes</a></h4><div class="area">Historisk sentrum</div><p>Kreative moderne tapas — tuna tartare, piquillo-peppers, jamón ibérico.</p><div class="pr">€€ · ca. NOK 235–350 p.p.</div></div>
+    <div class="rc"><div class="em">🌊</div><h4>Ayo's Beach Restaurant</h4><div class="area">Playa Burriana · Nerja</div><p>Berømt paella over vedild på stranden. Booking anbefales.</p><div class="pr">€€ · ca. NOK 177–236 p.p.</div></div>
+  </div>
+</div>
+</section>
+
+<hr class="divider"/>
+
+<!-- SJEKKLISTE -->
+<section id="sjekkliste">
+<div class="container">
+  <p class="section-label">Delt sjekkliste</p>
+  <h2 class="section-title">Book dette FØR avreise ✅</h2>
+  <p class="section-intro" style="margin-bottom:.8rem">Når én krysser av — ser alle det. <span class="sync-dot" id="syncDot"></span><span id="syncStatus">Kobler til…</span></p>
+  <div class="check-progress"><div class="check-progress-bar" id="progressBar"></div></div>
+  <p class="check-status" id="checkStatus">Laster…</p>
+
+  <div class="check-grid" id="checkGrid">
+
+    <div class="ci" id="ci_playa_padre">
+      <input type="checkbox" class="chk-real" id="playa_padre">
+      <label for="playa_padre"><div class="chk-box"></div><span class="chk-text">🌊 Playa Padre søndag 19. juli — bord via <a href="https://www.clubbable.com/Marbella/Playa-Padre" target="_blank">Clubbable</a></span></label>
+    </div>
+
+    <div class="ci" id="ci_fitz_fri">
+      <input type="checkbox" class="chk-real" id="fitz_fri">
+      <label for="fitz_fri"><div class="chk-box"></div><span class="chk-text">🎉 FITZ + Pangea fredag 17. — gjesteliste via <a href="https://www.clubbable.com/Marbella" target="_blank">Clubbable</a></span></label>
+    </div>
+
+    <div class="ci" id="ci_fitz_sat">
+      <input type="checkbox" class="chk-real" id="fitz_sat">
+      <label for="fitz_sat"><div class="chk-box"></div><span class="chk-text">🎉 FITZ + Pangea lørdag 18. — gjesteliste via <a href="https://www.clubbable.com/Marbella" target="_blank">Clubbable</a></span></label>
+    </div>
+
+    <div class="ci" id="ci_katamaran">
+      <input type="checkbox" class="chk-real" id="katamaran">
+      <label for="katamaran"><div class="chk-box"></div><span class="chk-text">⛵ Katamaran onsdag 15. — <a href="https://boatpartymalaga.com/en/" target="_blank">boatpartymalaga.com</a> / GetYourGuide</span></label>
+    </div>
+
+    <div class="ci" id="ci_minivan_fri">
+      <input type="checkbox" class="chk-real" id="minivan_fri">
+      <label for="minivan_fri"><div class="chk-box"></div><span class="chk-text">🚐 Minivan fredag 17. t/r Puerto Banús — <a href="https://ajmarbellataxis.com/puerto-banus.html" target="_blank">AJ Marbella Taxis</a></span></label>
+    </div>
+
+    <div class="ci" id="ci_minivan_sat">
+      <input type="checkbox" class="chk-real" id="minivan_sat">
+      <label for="minivan_sat"><div class="chk-box"></div><span class="chk-text">🚐 Minivan lørdag 18. t/r Puerto Banús — <a href="https://ajmarbellataxis.com/puerto-banus.html" target="_blank">AJ Marbella Taxis</a></span></label>
+    </div>
+
+    <div class="ci" id="ci_minivan_sun">
+      <input type="checkbox" class="chk-real" id="minivan_sun">
+      <label for="minivan_sun"><div class="chk-box"></div><span class="chk-text">🚐 Minivan søndag 19. t/r Playa Padre — <a href="https://ajmarbellataxis.com/puerto-banus.html" target="_blank">AJ Marbella Taxis</a></span></label>
+    </div>
+
+    <div class="ci" id="ci_taxi_no">
+      <input type="checkbox" class="chk-real" id="taxi_no">
+      <label for="taxi_no"><div class="chk-box"></div><span class="chk-text">🇳🇴 Airport taxi kl. 04:00 mandag 20. juli — book NÅ!</span></label>
+    </div>
+
+    <div class="ci" id="ci_taxi_fi">
+      <input type="checkbox" class="chk-real" id="taxi_fi">
+      <label for="taxi_fi"><div class="chk-box"></div><span class="chk-text">🇫🇮 Airport taxi ca. 15:30 mandag 20. juli</span></label>
+    </div>
+
+    <div class="ci" id="ci_clubbable">
+      <input type="checkbox" class="chk-real" id="clubbable">
+      <label for="clubbable"><div class="chk-box"></div><span class="chk-text">📱 Registrer på <a href="https://www.clubbable.com/Marbella" target="_blank">Clubbable</a> + <a href="https://intimemarbella.com/" target="_blank">inTime Marbella</a> (alle 5!)</span></label>
+    </div>
+
+    <div class="ci" id="ci_pass">
+      <input type="checkbox" class="chk-real" id="pass">
+      <label for="pass"><div class="chk-box"></div><span class="chk-text">🛂 <strong>PASS</strong> til alle fem — ikke ID-kort! Sjekk gyldighet (min. 6 mnd etter jul 2026)</span></label>
+    </div>
+
+    <div class="ci" id="ci_forsikring">
+      <input type="checkbox" class="chk-real" id="forsikring">
+      <label for="forsikring"><div class="chk-box"></div><span class="chk-text">🏥 Reiseforsikring — sjekk at den dekker Spania</span></label>
+    </div>
+
+    <div class="ci" id="ci_euro">
+      <input type="checkbox" class="chk-real" id="euro">
+      <label for="euro"><div class="chk-box"></div><span class="chk-text">💶 Veksle euro eller last ned <strong>Revolut</strong> — spar penger på veksling</span></label>
+    </div>
+
+    <div class="ci" id="ci_lovebanus">
+      <input type="checkbox" class="chk-real" id="lovebanus">
+      <label for="lovebanus"><div class="chk-box"></div><span class="chk-text">🎧 Sjekk <a href="https://www.lovebanus.com" target="_blank">lovebanus.com</a> uke 29 for spesial-events</span></label>
+    </div>
+
+    <div class="ci" id="ci_pakk">
+      <input type="checkbox" class="chk-real" id="pakk">
+      <label for="pakk"><div class="chk-box"></div><span class="chk-text">⏰ Pakk bagasjen <strong>søndag kveld 19. juli</strong> — ikke vent til mandag 04:00!</span></label>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <h3>Ha den beste turen! 🌞🥂</h3>
+    <p style="color:var(--muted)">Calle Jinetes 16 · Málaga · 13–20 Juli 2026 · 5 jenter</p>
+    <div class="fl">
+      <a href="https://playapadre.com/inicio-en/" target="_blank">Playa Padre</a>
+      <a href="https://clubbookers.com/marbella/clubs/pangea/" target="_blank">Pangea</a>
+      <a href="https://www.clubbable.com/Marbella" target="_blank">Clubbable</a>
+      <a href="https://www.lovebanus.com" target="_blank">Love Banus</a>
+      <a href="https://ajmarbellataxis.com/puerto-banus.html" target="_blank">AJ Marbella Taxis</a>
+      <a href="https://boatpartymalaga.com/en/" target="_blank">Båttur Málaga</a>
+      <a href="https://xceed.me/en/marbella/events" target="_blank">XCEED Events</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating checklist button -->
+<button class="fab" id="fabBtn" onclick="document.getElementById('sjekkliste').scrollIntoView({behavior:'smooth'})">
+  ✅ Sjekkliste <span class="fab-badge" id="fabBadge">…</span>
+</button>
+
+<script>
+// ══════════════════════════════════════════════════════
+//  UPSTASH CONFIG — Lim inn dine to verdier her!
+//  Se SETUP.md for steg-for-steg instruksjoner (2 min)
+// ══════════════════════════════════════════════════════
+var UPSTASH_URL   = "PASTE_UPSTASH_REST_URL";   // f.eks. https://xxx.upstash.io
+var UPSTASH_TOKEN = "PASTE_UPSTASH_REST_TOKEN"; // fra Upstash-dashboardet
+
+// ══════════════════════════════════════════════════════
+//  CHECKLIST SYNC — ikke endre noe under her
+// ══════════════════════════════════════════════════════
+var CHECK_KEY = "malaga2026_checklist";
+var ITEMS = ["playa_padre","fitz_fri","fitz_sat","katamaran","minivan_fri","minivan_sat","minivan_sun","taxi_no","taxi_fi","clubbable","pass","forsikring","euro","lovebanus","pakk"];
+var pollTimer = null;
+var lastKnownState = {};
+
+function upstash(cmd) {
+  return fetch(UPSTASH_URL, {
+    method: 'POST',
+    headers: { 'Authorization': 'Bearer ' + UPSTASH_TOKEN, 'Content-Type': 'application/json' },
+    body: JSON.stringify(cmd)
+  }).then(function(r){ return r.json(); });
+}
+
+function readState() {
+  return upstash(['GET', CHECK_KEY]).then(function(r) {
+    return r.result ? JSON.parse(r.result) : {};
+  });
+}
+
+function writeState(state) {
+  localStorage.setItem('chk_' + CHECK_KEY, JSON.stringify(state));
+  return upstash(['SET', CHECK_KEY, JSON.stringify(state)]);
+}
+
+function loadLocal() {
+  try { return JSON.parse(localStorage.getItem('chk_' + CHECK_KEY) || '{}'); } catch(e) { return {}; }
+}
+
+function updateUI(state) {
+  var checked = 0;
+  ITEMS.forEach(function(key) {
+    var input = document.getElementById(key);
+    var ci = document.getElementById('ci_' + key);
+    if (!input) return;
+    input.checked = !!state[key];
+    if (ci) ci.classList.toggle('done', !!state[key]);
+    if (state[key]) checked++;
+  });
+  lastKnownState = state;
+  var total = ITEMS.length;
+  var pct = Math.round((checked / total) * 100);
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('fabBadge').textContent = (total - checked) > 0 ? (total - checked) + ' igjen' : '✓ Alt gjort!';
+  document.getElementById('checkStatus').innerHTML = '<strong>' + checked + ' av ' + total + '</strong> fullført (' + pct + '%)';
+}
+
+function startPolling() {
+  // Hent state hvert 6. sekund
+  pollTimer = setInterval(function() {
+    readState().then(function(state) {
+      updateUI(state);
+    }).catch(function(){});
+  }, 6000);
+}
+
+function initSync() {
+  if (UPSTASH_URL === "PASTE_UPSTASH_REST_URL") {
+    // Upstash ikke satt opp — bruk localStorage (fungerer lokalt)
+    document.getElementById('syncDot').style.background = 'var(--gold)';
+    document.getElementById('syncStatus').textContent = 'Lokal modus (Upstash ikke satt opp ennå)';
+    updateUI(loadLocal());
+    return;
+  }
+  document.getElementById('syncStatus').textContent = 'Kobler til…';
+  readState().then(function(state) {
+    updateUI(state);
+    document.getElementById('syncDot').classList.add('live');
+    document.getElementById('syncStatus').textContent = 'Synkronisert ✓';
+    startPolling();
+  }).catch(function(e) {
+    document.getElementById('syncDot').style.background = 'var(--coral)';
+    document.getElementById('syncStatus').textContent = 'Offline — bruker lokal lagring';
+    updateUI(loadLocal());
+  });
+}
+
+// Checkbox-hendelser
+document.querySelectorAll('.chk-real').forEach(function(input) {
+  input.addEventListener('change', function() {
+    var key = this.id;
+    var val = this.checked;
+    var newState = Object.assign({}, lastKnownState);
+    newState[key] = val;
+    updateUI(newState);
+    writeState(newState).catch(function() {
+      // Offline — lagret lokalt
+    });
+  });
+});
+
+window.addEventListener('load', initSync);
+</script>
+
+</body>
+</html>
